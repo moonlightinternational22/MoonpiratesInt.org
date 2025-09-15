@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moonlight-International.pirate</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0d0d0d;
+      color: #e0e0e0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .hidden { display: none; }
+    .center { text-align: center; }
+
+    h1, h2 {
+      color: violet;
+      margin-bottom: 20px;
+    }
+
+    button, a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, violet, grey);
+      color: #0d0d0d;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover, a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0px 4px 10px rgba(238,130,238,0.6);
+    }
+
+    #page2, #page3 {
+      flex-direction: column;
+      overflow-y: auto;
+      height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .note {
+      text-align: center;
+      font-size: 1.1em;
+      color: #c0c0c0;
+      background: rgba(128, 0, 128, 0.15);
+      padding: 12px 18px;
+      margin: 0 auto 25px auto;
+      border-radius: 12px;
+      max-width: 500px;
+      line-height: 1.5;
+      box-shadow: 0 0 8px rgba(238,130,238,0.2);
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Interface 3 Styles */
+    #page3 h1 {
+      font-family: "Cursive", sans-serif;
+      font-size: 2em;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .section {
+      margin-bottom: 40px;
+    }
+    .section h3 {
+      border-bottom: 2px solid violet;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      color: violet;
+    }
+    .telegram {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+    }
+    .telegram img {
+      width: 40px;
+      height: 40px;
+    }
+
+    /* Back button styling */
+    .back-btn {
+      margin-top: 20px;
+      display: block;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Page 1 -->
+  <div id="page1" class="center">
+    <h1>Pogi ba si Bryxz?</h1>
+    <button onclick="showPage(2)">Oo sobra</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div id="page2" class="hidden">
+    <h2>Choose Your Platform</h2>
+    <p class="note">In order to continue,make sure you are using brave browser, if not select your platform and download Brave browser first</p>
+    <div class="buttons">
+      <a href="https://play.google.com/store/apps/details?id=com.brave.browser">Android</a>
+      <a href="https://apps.apple.com/us/app/brave-browser-search-engine/id1052879175">iOS</a>
+      <a href="https://brave.com/download/">Desktop</a>
+    </div>
+    <div class="center">
+      <button onclick="showPage(3)">I already have Brave</button>
+    </div>
+    <div class="back-btn">
+      <button onclick="showPage(1)">Back</button>
+    </div>
+  </div>
+
+  <!-- Page 3 -->
+  <div id="page3" class="hidden">
+    <h1>Lord•Dice Moonlight Property</h1>
+
+    <div class="section">
+      <h3>Free Movies</h3>
+      <div class="buttons">
+        <a href="https://www.cineby.app/">Cineby</a>
+        <a href="https://veloratv.ru/">Velora</a>
+        <a href="https://netplayz.live/">Netplayz</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Free Music App (better than spotify)</h3>
+      <div class="buttons">
+        <a href="https://github.com/mostafaalagamy/Metrolist/releases/latest/download/Metrolist.apk">Android</a>
+        <a href="https://github.com/th-ch/youtube-music/releases/download/v3.11.0/YouTube-Music-3.11.0.exe">Desktop</a>
+        <a href="https://m.youtube.com/watch?v=gMf95PiwE8I">iOS</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Others</h3>
+      <div class="telegram">
+        <a href="https://t.me/+aRBYa_Di0fMwNzg9" target="_blank">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram Logo">
+        </a>
+        <span>Join our Telegram</span>
+      </div>
+    </div>
+
+    <div class="back-btn">
+      <button onclick="showPage(2)">Back</button>
+    </div>
+  </div>
+
+  <script>
+    function showPage(num) {
+      document.querySelectorAll("div[id^='page']").forEach(div => div.classList.add("hidden"));
+      document.getElementById("page" + num).classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
